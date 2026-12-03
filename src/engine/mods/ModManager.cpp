@@ -200,10 +200,11 @@ void AddCoreDependencies() {
         SPDLOG_WARN("Invalid core version '{}'; using {}", SPAGHETTI_VERSION, meta.version.to_string());
     }
 
-    const auto assetsVer = semver::try_parse_range("1.0.0-alpha1").value();
+    constexpr char assetVersionRequirement[] = "1.0.0-alpha1";
+    const auto assetsVer = semver::try_parse_range(assetVersionRequirement).value();
     meta.dependencies = {
-        { "mk64-assets", { assetsVer, "1.0.0-alpha1" } },
-        { "extended-assets", { assetsVer, "1.0.0-alpha1" } },
+        { "mk64-assets", { assetsVer, assetVersionRequirement } },
+        { "extended-assets", { assetsVer, assetVersionRequirement } },
     };
     AddModMetadata(meta, nullptr);
 }
